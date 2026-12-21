@@ -30,8 +30,9 @@ def report_binary(path: Path) -> None:
 
     # Which schema does it know about?
     has_session = 'name==="session"' in text or "session_v2" not in text
+    session_needle = '"session"'
     print(f"  mentions session_v2 : {'session_v2' in text}")
-    print(f"  mentions session    : {'\"session\"' in text}")
+    print(f"  mentions session    : {session_needle in text}")
 
     # Version string candidates.
     for marker in ('"1.19', 'version:"', '"version"'):
