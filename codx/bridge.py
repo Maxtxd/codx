@@ -237,8 +237,11 @@ class HttpBridge:
 
     def _reject(self, client: socket.socket, code: int, message: str) -> None:
         body = message.encode("utf-8", errors="replace")
+        # The status line is latin-1 on the wire; an em dash in the message
+        # must degrade to '?', not raise UnicodeEncodeError mid-refusal.
+        reason = message.encode("latin-1", errors="replace").decode("latin-1")
         head = (
-            f"HTTP/1.1 {code} {message}\r\n"
+            f"HTTP/1.1 {code} {reason}\r\n"
             "Content-Type: text/plain; charset=utf-8\r\n"
             f"Content-Length: {len(body)}\r\n"
             "Connection: close\r\n\r\n"

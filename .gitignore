@@ -1,0 +1,11 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Local runtime config, generated on first run
+config.json
+
+# Build / OS junk
+*.lnk
+.DS_Store
+Thumbs.db
